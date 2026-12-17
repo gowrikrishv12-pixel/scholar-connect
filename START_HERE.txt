@@ -1,0 +1,25 @@
+SCHOLARCONNECT - CLEAN FIXED SOURCE
+
+1) FRONTEND
+Open a terminal in the frontend folder and run:
+  npm install
+  npm run dev
+
+Open the localhost URL printed by Vite (usually http://localhost:5173).
+
+2) BACKEND
+Open a second terminal in the backend folder and run:
+  python -m venv venv
+  .\venv\Scripts\Activate.ps1
+  pip install -r requirements.txt
+  uvicorn main:app --reload
+
+Backend health check:
+  http://127.0.0.1:8000/health
+
+NOTES
+- The backend main.py and requirements.txt are now in the backend root folder.
+- The SQLite database stays in backend/scholarconnect.db.
+- CORS allows Vite ports 5173 and 5174.
+- node_modules and virtual-environment folders are intentionally not included. Install them using the commands above.
+- Scholarship and scheme information in this project is demo/sample data. Verify real eligibility and deadlines from official sources.

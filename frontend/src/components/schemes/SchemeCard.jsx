@@ -1,0 +1,6 @@
+import { Link } from 'react-router-dom'
+
+function SchemeCard({ scheme, saved, onSave }) {
+  return <article className="scheme-finder-card"><div className="scheme-card-top"><span className="demo-badge">{scheme.isDemo ? 'Demo scheme' : (scheme.governmentLevel || 'Official source')}</span><button className={saved ? 'save-button saved' : 'save-button'} type="button" onClick={() => onSave(scheme.id)} aria-label={saved ? `Remove ${scheme.name} from saved schemes` : `Save ${scheme.name}`}>{saved ? 'Saved ✓' : 'Save ♡'}</button></div><p className="scheme-category-label">{scheme.category}</p><h3>{scheme.name}</h3><p className="scheme-department">{scheme.department}</p><p className="scheme-description">{scheme.description}</p><div className="scheme-card-meta"><div><span>Target group</span><strong>{scheme.targetGroup}</strong></div><div><span>Benefits</span><strong>{Array.isArray(scheme.benefits) ? (scheme.benefits[0] || 'Demo support information') : (scheme.benefits || 'Demo support information')}</strong></div></div><div className="scheme-verification"><span>{scheme.verificationStatus || 'Check official source'}</span><Link to={`/schemes/${scheme.id}`}>View details <span aria-hidden="true">↗</span></Link></div></article>
+}
+export default SchemeCard
